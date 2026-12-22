@@ -1,0 +1,269 @@
+{
+  "programs": [
+    {
+      "id": "ai",
+      "name": "Artificial Intelligence",
+      "short": "AI",
+      "color": "#7558d8",
+      "description": "Explore intelligent systems, learning from data and computational reasoning.",
+      "skills": [
+        "Python",
+        "Mathematics",
+        "Statistics",
+        "Machine learning"
+      ],
+      "careers": [
+        "Machine learning engineer",
+        "Data scientist",
+        "AI developer"
+      ],
+      "roadmap": [
+        "Strengthen Python and mathematics",
+        "Practice data preparation and model evaluation",
+        "Build a small intelligent system and document its results"
+      ],
+      "source": "https://must.edu.eg/college_departments/artificial-intelligence-department/",
+      "credits": {
+        "university": 21,
+        "faculty": 42,
+        "department": 77,
+        "total": 140
+      }
+    },
+    {
+      "id": "cs",
+      "name": "Computer Science",
+      "short": "CS",
+      "color": "#197eac",
+      "description": "Explore algorithms, software development and computing systems.",
+      "skills": [
+        "Programming",
+        "Algorithms",
+        "Data structures",
+        "Software engineering"
+      ],
+      "careers": [
+        "Software engineer",
+        "Web developer",
+        "Systems developer"
+      ],
+      "roadmap": [
+        "Practice programming and problem solving",
+        "Study data structures, algorithms and software testing",
+        "Build a complete application with version control"
+      ],
+      "source": "https://must.edu.eg/college_departments/computer-science-department/",
+      "credits": {
+        "university": 21,
+        "faculty": 42,
+        "department": 77,
+        "total": 140
+      }
+    },
+    {
+      "id": "is",
+      "name": "Information Systems",
+      "short": "IS",
+      "color": "#008675",
+      "description": "Explore information management, databases and technology for organizational needs.",
+      "skills": [
+        "SQL",
+        "Database design",
+        "Business analysis",
+        "Information management"
+      ],
+      "careers": [
+        "Business analyst",
+        "Database specialist",
+        "Systems analyst"
+      ],
+      "roadmap": [
+        "Practice SQL and data modeling",
+        "Learn requirements analysis and process modeling",
+        "Build a database-backed solution for a business problem"
+      ],
+      "source": "https://must.edu.eg/college_departments/department-of-information-systems/",
+      "credits": {
+        "university": 21,
+        "faculty": 42,
+        "department": 77,
+        "total": 140
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "data",
+      "text": "I enjoy discovering patterns in data."
+    },
+    {
+      "id": "math",
+      "text": "I enjoy mathematics, statistics or logical modeling."
+    },
+    {
+      "id": "intelligent",
+      "text": "I want to build intelligent systems and predictive models."
+    },
+    {
+      "id": "coding",
+      "text": "I enjoy writing and debugging computer programs."
+    },
+    {
+      "id": "algorithms",
+      "text": "I enjoy algorithms and solving computational problems."
+    },
+    {
+      "id": "systems",
+      "text": "I want to build applications or computing systems."
+    },
+    {
+      "id": "database",
+      "text": "I enjoy organizing information and working with databases."
+    },
+    {
+      "id": "business",
+      "text": "I enjoy understanding business needs and workflows."
+    },
+    {
+      "id": "analysis",
+      "text": "I want to design information systems for organizations."
+    }
+  ],
+  "derived": [
+    {
+      "id": "D01",
+      "when": [
+        "data",
+        "math"
+      ],
+      "fact": "ai_foundation"
+    },
+    {
+      "id": "D02",
+      "when": [
+        "coding",
+        "algorithms"
+      ],
+      "fact": "cs_foundation"
+    },
+    {
+      "id": "D03",
+      "when": [
+        "database",
+        "business"
+      ],
+      "fact": "is_foundation"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "when": [
+        "data"
+      ],
+      "program": "ai",
+      "weight": 2,
+      "reason": "Interest in data patterns supports AI."
+    },
+    {
+      "id": "R02",
+      "when": [
+        "math"
+      ],
+      "program": "ai",
+      "weight": 2,
+      "reason": "Mathematical interest supports AI."
+    },
+    {
+      "id": "R03",
+      "when": [
+        "intelligent"
+      ],
+      "program": "ai",
+      "weight": 3,
+      "reason": "Intelligent systems are directly aligned with AI."
+    },
+    {
+      "id": "R04",
+      "when": [
+        "coding"
+      ],
+      "program": "cs",
+      "weight": 2,
+      "reason": "Programming interest supports CS."
+    },
+    {
+      "id": "R05",
+      "when": [
+        "algorithms"
+      ],
+      "program": "cs",
+      "weight": 2,
+      "reason": "Algorithmic problem solving supports CS."
+    },
+    {
+      "id": "R06",
+      "when": [
+        "systems"
+      ],
+      "program": "cs",
+      "weight": 3,
+      "reason": "Application and system development supports CS."
+    },
+    {
+      "id": "R07",
+      "when": [
+        "database"
+      ],
+      "program": "is",
+      "weight": 2,
+      "reason": "Database interest supports IS."
+    },
+    {
+      "id": "R08",
+      "when": [
+        "business"
+      ],
+      "program": "is",
+      "weight": 2,
+      "reason": "Organizational workflows support IS."
+    },
+    {
+      "id": "R09",
+      "when": [
+        "analysis"
+      ],
+      "program": "is",
+      "weight": 3,
+      "reason": "Information system design supports IS."
+    },
+    {
+      "id": "R10",
+      "when": [
+        "ai_foundation"
+      ],
+      "program": "ai",
+      "weight": 2,
+      "reason": "Combined data and math interests strengthen AI fit."
+    },
+    {
+      "id": "R11",
+      "when": [
+        "cs_foundation"
+      ],
+      "program": "cs",
+      "weight": 2,
+      "reason": "Combined coding and algorithms strengthen CS fit."
+    },
+    {
+      "id": "R12",
+      "when": [
+        "is_foundation"
+      ],
+      "program": "is",
+      "weight": 2,
+      "reason": "Combined database and business interests strengthen IS fit."
+    }
+  ],
+  "notice": "Public MUST program pages support the credit totals. Skills, careers, roadmaps and rule weights are illustrative project guidance, not official admission or registration policy. Confirm official requirements with academic advising."
+}

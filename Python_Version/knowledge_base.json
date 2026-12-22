@@ -1,0 +1,595 @@
+{
+  "programs": [
+    {
+      "id": "ai",
+      "name": "Artificial Intelligence",
+      "short": "AI",
+      "color": "#7558d8",
+      "description": "Explore intelligent systems, learning from data and computational reasoning.",
+      "skills": [
+        "Python",
+        "Mathematics",
+        "Statistics",
+        "Machine learning"
+      ],
+      "careers": [
+        "Machine learning engineer",
+        "Data scientist",
+        "AI developer"
+      ],
+      "roadmap": [
+        "Strengthen Python and mathematics",
+        "Practice data preparation and model evaluation",
+        "Build a small intelligent system and document its results"
+      ],
+      "source": "https://must.edu.eg/college_departments/artificial-intelligence-department/",
+      "credits": {
+        "university": 21,
+        "faculty": 42,
+        "department": 77,
+        "total": 140
+      }
+    },
+    {
+      "id": "cs",
+      "name": "Computer Science",
+      "short": "CS",
+      "color": "#197eac",
+      "description": "Explore algorithms, software development and computing systems.",
+      "skills": [
+        "Programming",
+        "Algorithms",
+        "Data structures",
+        "Software engineering"
+      ],
+      "careers": [
+        "Software engineer",
+        "Web developer",
+        "Systems developer"
+      ],
+      "roadmap": [
+        "Practice programming and problem solving",
+        "Study data structures, algorithms and software testing",
+        "Build a complete application with version control"
+      ],
+      "source": "https://must.edu.eg/college_departments/computer-science-department/",
+      "credits": {
+        "university": 21,
+        "faculty": 42,
+        "department": 77,
+        "total": 140
+      }
+    },
+    {
+      "id": "is",
+      "name": "Information Systems",
+      "short": "IS",
+      "color": "#008675",
+      "description": "Explore information management, databases and technology for organizational needs.",
+      "skills": [
+        "SQL",
+        "Database design",
+        "Business analysis",
+        "Information management"
+      ],
+      "careers": [
+        "Business analyst",
+        "Database specialist",
+        "Systems analyst"
+      ],
+      "roadmap": [
+        "Practice SQL and data modeling",
+        "Learn requirements analysis and process modeling",
+        "Build a database-backed solution for a business problem"
+      ],
+      "source": "https://must.edu.eg/college_departments/department-of-information-systems/",
+      "credits": {
+        "university": 21,
+        "faculty": 42,
+        "department": 77,
+        "total": 140
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "data",
+      "text": "I enjoy discovering patterns in data."
+    },
+    {
+      "id": "math",
+      "text": "I enjoy mathematics, statistics or logical modeling."
+    },
+    {
+      "id": "intelligent",
+      "text": "I want to build intelligent systems and predictive models."
+    },
+    {
+      "id": "coding",
+      "text": "I enjoy writing and debugging computer programs."
+    },
+    {
+      "id": "algorithms",
+      "text": "I enjoy algorithms and solving computational problems."
+    },
+    {
+      "id": "systems",
+      "text": "I want to build applications or computing systems."
+    },
+    {
+      "id": "database",
+      "text": "I enjoy organizing information and working with databases."
+    },
+    {
+      "id": "business",
+      "text": "I enjoy understanding business needs and workflows."
+    },
+    {
+      "id": "analysis",
+      "text": "I want to design information systems for organizations."
+    }
+  ],
+  "derived": [
+    {
+      "id": "D01",
+      "when": [
+        "data",
+        "math"
+      ],
+      "fact": "ai_foundation"
+    },
+    {
+      "id": "D02",
+      "when": [
+        "coding",
+        "algorithms"
+      ],
+      "fact": "cs_foundation"
+    },
+    {
+      "id": "D03",
+      "when": [
+        "database",
+        "business"
+      ],
+      "fact": "is_foundation"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "when": [
+        "data"
+      ],
+      "program": "ai",
+      "weight": 2,
+      "reason": "Interest in data patterns supports AI."
+    },
+    {
+      "id": "R02",
+      "when": [
+        "math"
+      ],
+      "program": "ai",
+      "weight": 2,
+      "reason": "Mathematical interest supports AI."
+    },
+    {
+      "id": "R03",
+      "when": [
+        "intelligent"
+      ],
+      "program": "ai",
+      "weight": 3,
+      "reason": "Intelligent systems are directly aligned with AI."
+    },
+    {
+      "id": "R04",
+      "when": [
+        "coding"
+      ],
+      "program": "cs",
+      "weight": 2,
+      "reason": "Programming interest supports CS."
+    },
+    {
+      "id": "R05",
+      "when": [
+        "algorithms"
+      ],
+      "program": "cs",
+      "weight": 2,
+      "reason": "Algorithmic problem solving supports CS."
+    },
+    {
+      "id": "R06",
+      "when": [
+        "systems"
+      ],
+      "program": "cs",
+      "weight": 3,
+      "reason": "Application and system development supports CS."
+    },
+    {
+      "id": "R07",
+      "when": [
+        "database"
+      ],
+      "program": "is",
+      "weight": 2,
+      "reason": "Database interest supports IS."
+    },
+    {
+      "id": "R08",
+      "when": [
+        "business"
+      ],
+      "program": "is",
+      "weight": 2,
+      "reason": "Organizational workflows support IS."
+    },
+    {
+      "id": "R09",
+      "when": [
+        "analysis"
+      ],
+      "program": "is",
+      "weight": 3,
+      "reason": "Information system design supports IS."
+    },
+    {
+      "id": "R10",
+      "when": [
+        "ai_foundation"
+      ],
+      "program": "ai",
+      "weight": 2,
+      "reason": "Combined data and math interests strengthen AI fit."
+    },
+    {
+      "id": "R11",
+      "when": [
+        "cs_foundation"
+      ],
+      "program": "cs",
+      "weight": 2,
+      "reason": "Combined coding and algorithms strengthen CS fit."
+    },
+    {
+      "id": "R12",
+      "when": [
+        "is_foundation"
+      ],
+      "program": "is",
+      "weight": 2,
+      "reason": "Combined database and business interests strengthen IS fit."
+    }
+  ],
+  "notice": "Public MUST program pages support the credit totals. Skills, careers, roadmaps and rule weights are illustrative project guidance, not official admission or registration policy. Confirm official requirements with academic advising. Additional Python modules include an illustrative learning-module catalog, career examples and demo-only risk thresholds. They are not official MUST course titles, prerequisites, career guarantees or academic regulations. Verify all course and policy information with the current official program specifications and an academic advisor.",
+  "career_paths": {
+    "ai": [
+      {
+        "title": "Machine Learning Engineer",
+        "focus": "Build and evaluate models that learn patterns from data.",
+        "skills": [
+          "Python",
+          "Statistics",
+          "Machine Learning",
+          "Model Evaluation"
+        ],
+        "first_steps": [
+          "Strengthen Python and statistics",
+          "Practice data cleaning and visualization",
+          "Build and evaluate a small prediction model"
+        ]
+      },
+      {
+        "title": "Data Scientist",
+        "focus": "Turn datasets into evidence that supports decisions.",
+        "skills": [
+          "Python",
+          "SQL",
+          "Statistics",
+          "Data Visualization"
+        ],
+        "first_steps": [
+          "Learn Python and SQL",
+          "Practice exploratory data analysis",
+          "Create a documented data analysis project"
+        ]
+      },
+      {
+        "title": "AI Application Developer",
+        "focus": "Integrate intelligent features into useful software products.",
+        "skills": [
+          "Python",
+          "APIs",
+          "Machine Learning Basics",
+          "Software Development"
+        ],
+        "first_steps": [
+          "Build a small Python application",
+          "Learn how to call and expose APIs",
+          "Integrate a simple trained model into an application"
+        ]
+      }
+    ],
+    "cs": [
+      {
+        "title": "Software Engineer",
+        "focus": "Design, build, test and maintain reliable software.",
+        "skills": [
+          "Programming",
+          "Data Structures",
+          "Algorithms",
+          "Software Testing"
+        ],
+        "first_steps": [
+          "Practice one programming language",
+          "Study data structures and algorithms",
+          "Build and test a complete application"
+        ]
+      },
+      {
+        "title": "Web Developer",
+        "focus": "Create accessible and responsive web applications.",
+        "skills": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Backend Development"
+        ],
+        "first_steps": [
+          "Build static pages with HTML and CSS",
+          "Add interaction with JavaScript",
+          "Connect a frontend to a backend API"
+        ]
+      },
+      {
+        "title": "Systems Developer",
+        "focus": "Develop software components and services that work together.",
+        "skills": [
+          "Programming",
+          "Operating Systems",
+          "Databases",
+          "System Design"
+        ],
+        "first_steps": [
+          "Practice programming fundamentals",
+          "Learn operating-system concepts",
+          "Build a small multi-component application"
+        ]
+      }
+    ],
+    "is": [
+      {
+        "title": "Business Analyst",
+        "focus": "Translate organizational needs into clear system requirements.",
+        "skills": [
+          "Requirements Analysis",
+          "Process Modeling",
+          "Communication",
+          "SQL"
+        ],
+        "first_steps": [
+          "Practice stakeholder and requirement analysis",
+          "Model a simple business process",
+          "Write requirements for a small information system"
+        ]
+      },
+      {
+        "title": "Database Specialist",
+        "focus": "Organize, query and maintain structured information.",
+        "skills": [
+          "SQL",
+          "Data Modeling",
+          "Database Design",
+          "Data Quality"
+        ],
+        "first_steps": [
+          "Learn relational database concepts",
+          "Practice SQL queries",
+          "Design and populate a small database"
+        ]
+      },
+      {
+        "title": "Systems Analyst",
+        "focus": "Analyze how information systems support organizational workflows.",
+        "skills": [
+          "Systems Analysis",
+          "Process Modeling",
+          "Databases",
+          "Documentation"
+        ],
+        "first_steps": [
+          "Study systems development life cycle",
+          "Create use-case and process diagrams",
+          "Document a proposed information system"
+        ]
+      }
+    ]
+  },
+  "learning_modules": [
+    {
+      "id": "ai_python",
+      "program": "ai",
+      "title": "Python Foundations",
+      "level": "Foundation",
+      "description": "Variables, control flow, functions and basic problem solving.",
+      "prerequisites": []
+    },
+    {
+      "id": "ai_math",
+      "program": "ai",
+      "title": "Mathematics for Computing",
+      "level": "Foundation",
+      "description": "Core mathematical thinking used in computing and modeling.",
+      "prerequisites": []
+    },
+    {
+      "id": "ai_stats",
+      "program": "ai",
+      "title": "Statistics Basics",
+      "level": "Foundation",
+      "description": "Descriptive statistics, distributions and interpreting data.",
+      "prerequisites": []
+    },
+    {
+      "id": "ai_data",
+      "program": "ai",
+      "title": "Data Preparation",
+      "level": "Intermediate",
+      "description": "Cleaning, transforming and exploring datasets.",
+      "prerequisites": [
+        "ai_python"
+      ]
+    },
+    {
+      "id": "ai_ml",
+      "program": "ai",
+      "title": "Machine Learning Foundations",
+      "level": "Advanced",
+      "description": "Supervised learning, evaluation and model selection.",
+      "prerequisites": [
+        "ai_python",
+        "ai_math",
+        "ai_stats"
+      ]
+    },
+    {
+      "id": "ai_project",
+      "program": "ai",
+      "title": "Applied AI Mini Project",
+      "level": "Advanced",
+      "description": "Build and explain a small end-to-end intelligent application.",
+      "prerequisites": [
+        "ai_ml",
+        "ai_data"
+      ]
+    },
+    {
+      "id": "cs_programming",
+      "program": "cs",
+      "title": "Programming Foundations",
+      "level": "Foundation",
+      "description": "Programming constructs, functions, debugging and testing.",
+      "prerequisites": []
+    },
+    {
+      "id": "cs_algorithms",
+      "program": "cs",
+      "title": "Algorithms Basics",
+      "level": "Intermediate",
+      "description": "Algorithmic thinking, complexity and problem solving.",
+      "prerequisites": [
+        "cs_programming"
+      ]
+    },
+    {
+      "id": "cs_data_structures",
+      "program": "cs",
+      "title": "Data Structures",
+      "level": "Intermediate",
+      "description": "Lists, stacks, queues, trees and hash-based structures.",
+      "prerequisites": [
+        "cs_programming"
+      ]
+    },
+    {
+      "id": "cs_web",
+      "program": "cs",
+      "title": "Web Application Development",
+      "level": "Intermediate",
+      "description": "Build a browser interface and connect it to a backend.",
+      "prerequisites": [
+        "cs_programming"
+      ]
+    },
+    {
+      "id": "cs_software",
+      "program": "cs",
+      "title": "Software Engineering Practices",
+      "level": "Advanced",
+      "description": "Requirements, design, testing and version control.",
+      "prerequisites": [
+        "cs_programming",
+        "cs_data_structures"
+      ]
+    },
+    {
+      "id": "cs_project",
+      "program": "cs",
+      "title": "Software Engineering Mini Project",
+      "level": "Advanced",
+      "description": "Plan, implement and test a complete software solution.",
+      "prerequisites": [
+        "cs_data_structures",
+        "cs_software"
+      ]
+    },
+    {
+      "id": "is_database",
+      "program": "is",
+      "title": "Database Foundations",
+      "level": "Foundation",
+      "description": "Relational data, tables, keys and basic queries.",
+      "prerequisites": []
+    },
+    {
+      "id": "is_business",
+      "program": "is",
+      "title": "Business Analysis Foundations",
+      "level": "Foundation",
+      "description": "Understand business goals, stakeholders and workflows.",
+      "prerequisites": []
+    },
+    {
+      "id": "is_sql",
+      "program": "is",
+      "title": "SQL and Data Modeling",
+      "level": "Intermediate",
+      "description": "Query, normalize and model structured information.",
+      "prerequisites": [
+        "is_database"
+      ]
+    },
+    {
+      "id": "is_systems",
+      "program": "is",
+      "title": "Systems Analysis",
+      "level": "Intermediate",
+      "description": "Requirements, use cases and process modeling.",
+      "prerequisites": [
+        "is_business"
+      ]
+    },
+    {
+      "id": "is_bi",
+      "program": "is",
+      "title": "Business Intelligence Basics",
+      "level": "Advanced",
+      "description": "Summarize information and communicate data insights.",
+      "prerequisites": [
+        "is_sql"
+      ]
+    },
+    {
+      "id": "is_project",
+      "program": "is",
+      "title": "Information Systems Mini Project",
+      "level": "Advanced",
+      "description": "Design a small database-backed organizational solution.",
+      "prerequisites": [
+        "is_sql",
+        "is_systems"
+      ]
+    }
+  ],
+  "risk_policy": {
+    "notice": "Risk indicators are illustrative software-demo thresholds only. They are not MUST academic regulations, probation rules or official GPA requirements.",
+    "gpa_low_threshold": 2.0,
+    "gpa_watch_threshold": 2.5,
+    "failed_course_watch": 1,
+    "failed_course_high": 2
+  }
+}

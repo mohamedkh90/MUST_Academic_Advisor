@@ -1,0 +1,34 @@
+MUST Smart Academic Advisor — Python Advanced Version
+Test date: 2026-11-29
+
+UNIT TESTS
+Command: python -m unittest -v
+Result: 13 tests passed.
+Coverage:
+- AI, CS and IS recommendations
+- Tie and insufficient-evidence handling
+- Invalid answer validation
+- Exhaustive evaluation of all 512 combinations of nine Yes/No answers
+- Score bounds and rule-weight consistency
+- Prerequisite-aware learning-plan ordering
+- Prerequisite checker (eligible and missing-prerequisite cases)
+- Rejection of completed modules from another programme
+- Low, Moderate and High academic risk demo indicators
+- Risk input validation
+
+HTTP INTEGRATION CHECKS
+- GET / returned HTTP 200.
+- GET /api/config returned HTTP 200 and 18 illustrative learning modules.
+- POST /api/recommend returned AI 9/9 for the AI demo answers.
+- POST /api/plan returned an ordered AI learning sequence.
+- POST /api/prerequisite-check correctly reported missing Mathematics and Statistics prerequisites for the demo Machine Learning module.
+- POST /api/risk returned High for GPA 1.8 and two failed courses under the illustrative rules.
+- Invalid cross-program planner input returned HTTP 400.
+- JavaScript syntax check (`node --check static/app.js`) passed.
+- Static HTML check found no duplicate IDs and no missing literal DOM IDs referenced by JavaScript.
+
+LIMITATIONS
+- Prolog runtime tests were not run in this build environment because SWI-Prolog was unavailable.
+- Course modules and prerequisites are illustrative and are not official MUST course data.
+- GPA and failed-course risk thresholds are demo rules, not official MUST regulations.
+- Browser-based end-to-end screenshot testing was blocked by the environment's Chromium administrator policy; use the supplied Windows launcher to verify the full UI locally.

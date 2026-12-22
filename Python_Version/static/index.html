@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c32">
+  <meta name="description" content="An explainable rule-based academic guidance prototype for MUST IT students.">
+  <title>MUST | Smart Academic Advisor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MUST Academic Advisor home">
+      <span class="brand-mark">M</span>
+      <span><strong>MUST Advisor</strong><small>Faculty of Information Technology · AI 303</small></span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#programs">Programs</a><a href="#assessment">Assessment</a><a href="#careers">Careers</a><a href="#planner">Study tools</a>
+    </nav>
+    <span class="engine-pill"><i></i><span id="engine">Loading engine…</span></span>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow light">YOUR ACADEMIC JOURNEY, MADE CLEAR</p>
+        <h1>Find the path<br><em>that fits you.</em></h1>
+        <p class="hero-lede">Explore AI, Computer Science and Information Systems. Understand your interests, see how the expert system reasons, and build a practical learning direction.</p>
+        <div class="hero-actions"><a class="button button-light" href="#assessment">Start my assessment <span>↗</span></a><a class="text-link" href="#programs">Explore the programs <span>↓</span></a></div>
+        <div class="hero-proof"><span><b>03</b> study programs</span><span><b>09</b> interest signals</span><span><b>06</b> smart tools</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit-core"><span>YOUR</span><strong>FUTURE</strong><small>STARTS HERE</small></div>
+        <div class="orbit-chip chip-ai"><b>AI</b><small>Intelligence</small></div>
+        <div class="orbit-chip chip-cs"><b>CS</b><small>Computing</small></div>
+        <div class="orbit-chip chip-is"><b>IS</b><small>Information</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="System characteristics">
+      <div><span class="trust-icon">✦</span><span><b>Explainable by design</b><small>See the rules behind every result</small></span></div>
+      <div><span class="trust-icon">⌘</span><span><b>Rule-based reasoning</b><small>Facts, rules and forward chaining</small></span></div>
+      <div><span class="trust-icon">◎</span><span><b>Student-centred guidance</b><small>Exploration, not an enrolment decision</small></span></div>
+    </section>
+
+    <section id="programs" class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">01 / EXPLORE</p><h2>Three disciplines.<br><em>Endless possibilities.</em></h2></div><p>Get a first look at the three programs, their learning themes and example career directions.</p></div>
+      <div id="cards" class="program-grid"></div>
+      <p class="source-note">Program credit totals are taken from public MUST department information. Skills and career examples are illustrative, not official programme specifications.</p>
+    </section>
+
+    <section id="assessment" class="section-block section-tint">
+      <div class="section-heading"><div><p class="eyebrow">02 / DISCOVER</p><h2>Understand your <em>interests.</em></h2></div><p>Answer nine short statements. Every “Yes” becomes a fact that can activate one or more knowledge rules.</p></div>
+      <div class="assessment-layout">
+        <form id="quiz" class="surface assessment-form">
+          <div class="form-top"><div><span class="mini-label">YOUR PROFILE</span><h3>Interest assessment</h3></div><span class="progress-label" id="progressText">0 / 9 answered</span></div>
+          <progress id="progress" max="9" value="0"></progress>
+          <div id="questions" class="question-list"></div>
+          <div class="form-actions"><button class="button button-primary" id="submit" disabled>Generate my recommendation <span>→</span></button><button type="reset" class="button button-quiet">Clear answers</button></div>
+          <p id="error" class="error-message" role="alert"></p>
+        </form>
+        <aside class="surface reasoning-card">
+          <span class="icon-bubble">✧</span><p class="eyebrow">THE REASONING</p><h3>Not a black box.</h3>
+          <p>The Python engine starts with your positive facts, applies derived rules until no new facts appear, then totals the matching recommendation rules.</p>
+          <div class="reasoning-stat"><b>12</b><span>weighted recommendation rules</span></div>
+          <div class="reasoning-stat"><b>03</b><span>combined-interest rules</span></div>
+          <details><summary>Inspect the knowledge rules</summary><div id="rules" class="rule-list"></div></details>
+          <p class="small-note">Rule scores are evidence points, not probabilities, AI confidence or admission chances.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="result" class="section-block result-section" hidden aria-live="polite">
+      <div class="section-heading"><div><p class="eyebrow">03 / YOUR RESULTS</p><h2 id="resultTitle">Your recommendation</h2></div><button id="export" class="button button-outline">Download guidance report ↓</button></div>
+      <p id="resultText" class="result-intro"></p>
+      <div id="scores" class="score-grid"></div>
+      <div class="result-detail-grid"><div id="trace" class="surface detail-card"></div><div id="roadmap" class="surface detail-card"></div></div>
+      <div id="whatIf" class="surface whatif-card">
+        <div class="tool-heading"><div><p class="eyebrow">TRY A DIFFERENT SCENARIO</p><h3>What if your interests changed?</h3></div><span class="tool-icon">↗</span></div>
+        <p class="muted">Change any answers below and run a new scenario. Your original result stays available for comparison.</p>
+        <div id="scenarioQuestions" class="scenario-grid"></div>
+        <button id="runScenario" class="button button-primary">Compare this scenario <span>→</span></button>
+        <div id="scenarioResult" class="scenario-result" hidden></div>
+      </div>
+    </section>
+
+    <section id="careers" class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">04 / LOOK AHEAD</p><h2>Explore where your <em>skills can lead.</em></h2></div><p>Career examples connect each program with possible professional directions and practical first steps.</p></div>
+      <div class="career-controls"><label for="careerProgram">Explore careers for</label><select id="careerProgram"></select></div>
+      <div id="careerCards" class="career-grid"></div>
+      <p class="source-note">Career examples are illustrative possibilities, not guaranteed outcomes or an official university career list.</p>
+    </section>
+
+    <section id="planner" class="section-block section-tint">
+      <div class="section-heading"><div><p class="eyebrow">05 / PLAN AHEAD</p><h2>Turn your direction into <em>next steps.</em></h2></div><p>Use the learning-module demo catalog to test prerequisite logic and build a suggested sequence.</p></div>
+      <div class="study-tools-grid">
+        <article class="surface tool-card planner-card">
+          <div class="tool-heading"><div><span class="mini-label">TOOL 01</span><h3>Smart learning planner</h3></div><span class="tool-icon">▦</span></div>
+          <p class="muted">Choose a program and mark the learning modules you have already completed.</p>
+          <label class="field-label" for="plannerProgram">Program</label><select id="plannerProgram"></select>
+          <div class="field-label module-label">Completed learning modules</div><div id="completedModules" class="module-picker"></div>
+          <div class="inline-field"><label class="field-label" for="planLimit">Modules to suggest</label><select id="planLimit"><option value="2">2 modules</option><option value="3" selected>3 modules</option><option value="4">4 modules</option><option value="5">5 modules</option></select></div>
+          <button id="buildPlan" class="button button-primary">Build my learning sequence <span>→</span></button>
+          <div id="planResult" class="tool-result" hidden></div>
+        </article>
+        <article class="surface tool-card prereq-card">
+          <div class="tool-heading"><div><span class="mini-label">TOOL 02</span><h3>Prerequisite checker</h3></div><span class="tool-icon">⌁</span></div>
+          <p class="muted">Check whether the modules you marked as completed satisfy a selected module’s demo prerequisites.</p>
+          <label class="field-label" for="prereqModule">Module to check</label><select id="prereqModule"></select>
+          <div class="prereq-context" id="prereqContext">Select a module to inspect its requirements.</div>
+          <button id="checkPrereq" class="button button-secondary">Check prerequisites <span>→</span></button>
+          <div id="prereqResult" class="tool-result" hidden></div>
+        </article>
+      </div>
+      <div class="disclaimer-banner"><b>Important:</b> These are illustrative learning modules and prerequisite relationships created to demonstrate Knowledge Representation. They are not official MUST course titles, codes, prerequisites or semester registration advice. Replace them with verified programme specifications before academic use.</div>
+    </section>
+
+    <section id="risk" class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">06 / STAY ON TRACK</p><h2>Early academic <em>risk signals.</em></h2></div><p>A transparent rule-based check can help students notice when they may need support and take an early next step.</p></div>
+      <div class="risk-layout">
+        <form id="riskForm" class="surface risk-form">
+          <div class="tool-heading"><div><span class="mini-label">STUDENT CHECK-IN</span><h3>Enter a few indicators</h3></div><span class="tool-icon">◎</span></div>
+          <label class="field-label" for="gpa">Current GPA (0.00–4.00)</label><input id="gpa" type="number" min="0" max="4" step="0.01" value="3.00" required>
+          <label class="field-label" for="failedCourses">Number of failed courses</label><input id="failedCourses" type="number" min="0" max="30" step="1" value="0" required>
+          <label class="field-label" for="riskCredits">Completed credit hours (0–140)</label><input id="riskCredits" type="number" min="0" max="140" step="1" value="0" required>
+          <button class="button button-primary" type="submit">Review my indicators <span>→</span></button>
+          <p id="riskError" class="error-message" role="alert"></p>
+        </form>
+        <div id="riskResult" class="surface risk-result empty-state"><span class="icon-bubble">✦</span><h3>Your check-in will appear here.</h3><p>Enter the demo indicators to see the rules that fired and suggested support actions.</p></div>
+      </div>
+      <p class="source-note">The GPA and failed-course thresholds are illustrative project rules only. They are not MUST regulations, academic probation criteria or official progression requirements.</p>
+    </section>
+
+    <section id="progress-tools" class="section-block section-tint">
+      <div class="section-heading"><div><p class="eyebrow">07 / TRACK PROGRESS</p><h2>A simple credit <em>snapshot.</em></h2></div><p>Estimate progress against the publicly listed 140-credit total. This is not an official degree audit.</p></div>
+      <div class="surface credit-tool"><div><span class="mini-label">CREDIT HOURS</span><h3>Where are you now?</h3><p class="muted">Adjust the completed hours to update the progress indicator.</p></div><div class="credit-input-wrap"><label class="field-label" for="credits">Completed credits</label><input id="credits" type="number" min="0" max="140" step="1" value="0"><strong id="creditResult">140 credits remaining</strong><progress id="creditBar" max="140" value="0"></progress></div></div>
+    </section>
+
+    <section id="guide" class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">08 / STUDENT GUIDE</p><h2>Small habits. <em>Stronger semesters.</em></h2></div></div>
+      <div class="guide-grid"><article class="surface guide-card"><span>01</span><h3>Before registration</h3><p>Check the current official study plan, prerequisites and permitted credit load with your academic advisor.</p></article><article class="surface guide-card"><span>02</span><h3>During the semester</h3><p>Review deadlines, practise weekly and ask for help early when a topic becomes difficult.</p></article><article class="surface guide-card"><span>03</span><h3>Build your portfolio</h3><p>Create small projects, document your work and explore opportunities related to your interests.</p></article></div>
+    </section>
+
+    <footer><div class="footer-brand"><span class="brand-mark">M</span><div><b>MUST Smart Academic Advisor</b><small>AI 303 · Knowledge Representation · Fall 2026</small></div></div><p id="notice"></p><p class="footer-note">Student-built academic guidance prototype. Not an official university registration, admission or degree-audit system.</p></footer>
+  </main>
+</body>
+</html>
